@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ avec recherche</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      margin: 0;
+      padding: 40px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .faq-container {
+      width: 100%;
+      max-width: 700px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    /* Barre de recherche centrée */
+    .search-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .search-bar {
+      width: 80%;
+      max-width: 400px;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid #eee;
+      padding: 15px 0;
+      cursor: pointer;
+    }
+
+    .faq-item h3 {
+      margin: 0;
+      font-size: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .faq-item p {
+      display: none;
+      margin-top: 10px;
+      color: #555;
+      font-size: 15px;
+    }
+
+    .faq-item.active p {
+      display: block;
+    }
+
+    .toggle {
+      font-size: 20px;
+      transition: transform 0.3s;
+    }
+
+    .faq-item.active .toggle {
+      transform: rotate(45deg);
+    }
+
+    .no-result {
+      text-align: center;
+      color: #999;
+      margin-top: 20px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="faq-container">
+    <h2>Foire Aux Questions</h2>
+
+    <!-- wrapper centré -->
+    <div class="search-wrapper">
+      <input type="text" class="search-bar" placeholder="Rechercher une question...">
+    </div>
+
+    <div class="faq-item">
+      <h3>Comment puis-je créer un compte ? <span class="toggle">+</span></h3>
+      <p>Pour créer un compte, cliquez sur le bouton "Inscription" et remplissez le formulaire.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Puis-je changer mon mot de passe ? <span class="toggle">+</span></h3>
+      <p>Oui, vous pouvez modifier votre mot de passe dans vos paramètres de compte.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Quels moyens de paiement acceptez-vous ? <span class="toggle">+</span></h3>
+      <p>Nous acceptons les cartes bancaires, PayPal et Apple Pay.</p>
+    </div>
+
+    <div class="faq-item">
+      <h3>Comment contacter le support client ? <span class="toggle">+</span></h3>
+      <p>Vous pouvez nous écrire via le formulaire de contact ou par email.</p>
+    </div>
+
+    <p class="no-result">Aucun résultat trouvé ❌</p>
+  </div>
+
+  <script>
+    const faqItems = document.querySelectorAll('.faq-item');
+    const searchBar = document.querySelector('.search-bar');
+    const noResult = document.querySelector('.no-result');
+
+    // Toggle FAQ
+    faqItems.forEach(item => {
+      item.addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+
+    // Recherche
+    searchBar.addEventListener('input', () => {
+      const query = searchBar.value.toLowerCase();
+      let found = false;
+
+      faqItems.forEach(item => {
+        const text = item.querySelector('h3').innerText.toLowerCase();
+        if (text.includes(query)) {
+          item.style.display = "block";
+          found = true;
+        } else {
+          item.style.display = "none";
+        }
+      });
+
+      noResult.style.display = found ? "none" : "block";
+    });
+  </script>
+</body>
+</html>
